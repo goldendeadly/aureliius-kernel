@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProvenanceBlock",
+  "type": "object",
+  "required": ["origin", "derivation_chain", "transformation_steps", "policy_checks_passed", "timestamp"],
+  "properties": {
+    "origin": { "type": "string", "description": "Source of the artifact: system, human, or model" },
+    "derivation_chain": { "type": "array", "items": { "type": "string" }, "description": "Ordered list of artifact IDs this was derived from" },
+    "transformation_steps": { "type": "array", "items": { "type": "string" }, "description": "Ordered list of transformations applied" },
+    "policy_checks_passed": { "type": "array", "items": { "type": "string" }, "description": "List of policy check identifiers that passed" },
+    "timestamp": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ArtifactRecord",
+  "type": "object",
+  "required": ["artifact_id", "artifact_type", "created_by", "access_scope", "immutability_flag", "timestamp", "content_hash"],
+  "properties": {
+    "artifact_id": { "type": "string" },
+    "artifact_type": { "type": "string" },
+    "source_artifact_ids": { "type": "array", "items": { "type": "string" } },
+    "created_by": { "type": "string" },
+    "operator_tier": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "access_scope": { "type": "string", "enum": ["public", "operator", "architect", "origin"] },
+    "immutability_flag": { "type": "string", "enum": ["sealed", "governed", "mutable"] },
+    "provenance_block": { "$ref": "provenance_block.schema.json" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "content_hash": { "type": "string" }
+  }
+}

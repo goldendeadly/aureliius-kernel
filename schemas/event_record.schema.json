@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KernelEvent",
+  "type": "object",
+  "required": ["event_id", "event_type", "severity", "timestamp"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "event_type": { "type": "string", "enum": ["boot", "request", "drift_detected", "quarantine", "override", "refusal", "resurrection", "policy_violation", "provenance_write"] },
+    "severity": { "type": "string", "enum": ["info", "warning", "critical", "fatal"] },
+    "context": { "type": "object" },
+    "operator_id": { "type": "string" },
+    "route": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" }
+  }
+}

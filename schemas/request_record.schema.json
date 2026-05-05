@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RequestRecord",
+  "type": "object",
+  "required": ["request_id", "operator_id", "requested_action", "status"],
+  "properties": {
+    "request_id": { "type": "string" },
+    "operator_id": { "type": "string" },
+    "operator_tier": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "permissions_snapshot": { "type": "object" },
+    "requested_action": { "type": "string" },
+    "execution_route": { "type": "array", "items": { "type": "string" } },
+    "evidence_bundle_ids": { "type": "array", "items": { "type": "string" } },
+    "generated_artifact_ids": { "type": "array", "items": { "type": "string" } },
+    "status": { "type": "string", "enum": ["pending", "authorized", "denied", "completed", "quarantined", "failed"] },
+    "timestamp": { "type": "string", "format": "date-time" }
+  }
+}

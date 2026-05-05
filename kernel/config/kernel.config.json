@@ -1,0 +1,46 @@
+{
+  "kernel": {
+    "version": "0.1.0",
+    "name": "aureliius-kernel",
+    "mode": "production",
+    "boot": {
+      "require_governance_compile": true,
+      "require_index_build": true,
+      "require_schema_validation": true,
+      "fail_on_invalid_manifest": true
+    },
+    "authority": {
+      "tiers": {
+        "0": "public",
+        "1": "operator",
+        "2": "architect",
+        "3": "origin"
+      },
+      "default_tier": 0,
+      "canon_write_tier": 3,
+      "governance_write_tier": 2,
+      "execution_write_tier": 1
+    },
+    "provenance": {
+      "require_on_all_writes": true,
+      "immutable": true,
+      "hash_algorithm": "sha256"
+    },
+    "drift": {
+      "enabled": true,
+      "threshold": 0.05,
+      "response_on_detect": "quarantine",
+      "silent_tolerance": false
+    },
+    "vault": {
+      "zones": ["canon", "governance", "execution", "reference", "external"],
+      "canon_lock": true,
+      "append_only_ledger": true
+    },
+    "ledger": {
+      "mode": "append_only",
+      "allow_update": false,
+      "allow_delete": false
+    }
+  }
+}
